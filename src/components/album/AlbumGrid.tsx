@@ -29,7 +29,7 @@ export function AlbumGrid({
   }, [focusId])
 
   return (
-    <ul className="grid grid-cols-2 gap-4" aria-label="Cromos del álbum">
+    <ul className="grid grid-cols-2 gap-x-5 gap-y-6" aria-label="Cromos del álbum">
       {stands.map((stand, index) => (
         <li key={stand.id}>
           <CromoCard

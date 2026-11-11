@@ -2,57 +2,237 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * "Computer Says No" is used only if it is installed locally or self-hosted.
+ * To ship it, drop the file in public/fonts/ and add a url() source below;
+ * until then the mono stack falls back to Courier New / system monospace.
+ */
+@font-face {
+  font-family: 'Computer Says No';
+  src: local('Computer Says No'), local('ComputerSaysNo');
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    /* Per-stand accent; cards and modals override it with the stand's themeColor. */
-    --accent: theme('colors.brand.cyan');
+    /* Per-card neon accent; overridden by the .accent-* classes below. */
+    --accent: theme('colors.brand.yellow');
     color-scheme: dark;
   }
 
+  html {
+    @apply bg-brand-black;
+  }
+
   body {
-    @apply bg-brand-dark font-body text-white antialiased;
+    @apply min-h-dvh bg-brand-black font-mono text-brand-white antialiased;
+    /* Decorative splatters and tape may poke past the column; never scroll sideways. */
+    overflow-x: clip;
+  }
+
+  /* CRT scanlines over the whole app. Modals render in the top layer, above it. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      theme('colors.brand.white / 4%') 0 1px,
+      transparent 1px 3px
+    );
+  }
+
+  ::selection {
+    @apply bg-brand-yellow text-brand-black;
+  }
+}
+
+@layer components {
+  /* Metallic screw head with a slot. Size it with w-/h- utilities. */
+  .screw {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 35% 30%,
+      theme('colors.metal.light') 0 18%,
+      theme('colors.metal.DEFAULT') 45%,
+      theme('colors.metal.dark') 100%
+    );
+    box-shadow:
+      0 1px 1px theme('colors.brand.black / 80%'),
+      inset 0 0 0 1px theme('colors.brand.black / 35%');
+  }
+  .screw::after {
+    content: '';
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    top: 50%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: theme('colors.metal.dark');
+    transform: rotate(var(--screw-angle, 35deg));
+  }
+
+  /* Piece of silver duct tape with torn ends. */
+  .duct-tape {
+    position: absolute;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        theme('colors.brand.white / 12%') 0 1px,
+        transparent 1px 4px
+      ),
+      linear-gradient(
+        180deg,
+        theme('colors.brand.white / 25%'),
+        transparent 45%,
+        theme('colors.brand.black / 18%')
+      ),
+      theme('colors.tape / 88%');
+    box-shadow: 0 2px 3px theme('colors.brand.black / 55%');
+    clip-path: polygon(
+      0 8%, 4% 0, 8% 12%, 12% 2%, 16% 0, 84% 0, 88% 10%, 92% 0, 96% 6%, 100% 0,
+      100% 92%, 97% 100%, 93% 88%, 89% 100%, 85% 96%, 15% 100%, 11% 90%, 7% 100%, 3% 92%, 0 100%
+    );
+  }
+
+  /* Neon accent presets (brand colors only) for unlocked cromos. */
+  .accent-magenta {
+    --accent: theme('colors.brand.magenta');
+  }
+  .accent-orange {
+    --accent: theme('colors.brand.orange');
+  }
+  .accent-yellow {
+    --accent: theme('colors.brand.yellow');
   }
 }
 
 @layer utilities {
-  /* Comic-print dot screen used on locked cards and textures. */
+  /* Dot screen used as texture on dark surfaces. */
   .bg-halftone {
-    background-image: radial-gradient(theme('colors.brand.violet / 45%') 1px, transparent 1.6px);
+    background-image: radial-gradient(theme('colors.brand.purple / 40%') 1px, transparent 1.6px);
     background-size: 8px 8px;
   }
 
+  /* Blueprint / fanzine grid paper. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(theme('colors.brand.white / 6%') 1px, transparent 1px),
+      linear-gradient(90deg, theme('colors.brand.white / 6%') 1px, transparent 1px),
+      radial-gradient(theme('colors.brand.white / 7%') 1px, transparent 1.5px);
+    background-size:
+      24px 24px,
+      24px 24px,
+      6px 6px;
+  }
+
   /* Hazard / warning-tape stripes. */
-  .bg-tape-stripes {
+  .bg-hazard {
     background-image: repeating-linear-gradient(
       -45deg,
       theme('colors.brand.yellow') 0 10px,
-      theme('colors.brand.dark') 10px 20px
+      theme('colors.brand.black') 10px 20px
     );
+  }
+  .bg-hazard-magenta {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      theme('colors.brand.magenta') 0 10px,
+      theme('colors.brand.black') 10px 20px
+    );
+  }
+  /* Tighter "////" stripes for thin bars. */
+  .bg-hazard-fine {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      theme('colors.brand.yellow') 0 7px,
+      theme('colors.brand.black') 7px 14px
+    );
+    background-size: 28px 100%;
   }
 
   /* Holographic foil sweep for the reward credential. */
   .bg-holo {
     background-image: linear-gradient(
       115deg,
+      theme('colors.brand.purple'),
       theme('colors.brand.magenta'),
-      theme('colors.brand.cyan'),
+      theme('colors.brand.orange'),
       theme('colors.brand.yellow'),
-      theme('colors.brand.violet'),
-      theme('colors.brand.magenta')
+      theme('colors.brand.purple')
     );
     background-size: 300% 100%;
   }
 
-  /* Off-register "misprint" title, Spider-Verse style. */
-  .text-misprint {
-    text-shadow:
-      3px 0 0 theme('colors.brand.cyan / 85%'),
-      -3px 0 0 theme('colors.brand.magenta / 85%');
+  /* Black & white halftone print: put on a positioned (relative/absolute) wrapper around the image. */
+  .halftone-print {
+    isolation: isolate;
+  }
+  .halftone-print > * {
+    filter: grayscale(1) contrast(1.25) brightness(1.35);
+  }
+  .halftone-print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      theme('colors.brand.black / 45%') 0 30%,
+      transparent 36%
+    );
+    background-size: 4px 4px;
+    mix-blend-mode: multiply;
   }
 
-  /* Hard offset shadow, like a sticker peeled off the page. */
-  .shadow-sticker {
-    box-shadow: 4px 4px 0 0 theme('colors.brand.cyan');
+  /* Rough hand-painted yellow underline; clones onto every wrapped line. */
+  .underline-rough {
+    /* Stroke color = theme('colors.brand.yellow') (#EEC324), URL-encoded. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 30 4, 60 11, 95 7 S 160 3, 198 8' fill='none' stroke='%23EEC324' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M6 11 C 50 8, 110 12, 190 9' fill='none' stroke='%23EEC324' stroke-width='2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.32em;
+    padding-bottom: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Sticker with zig-zag cut top and bottom edges. */
+  .edge-jagged {
+    --tooth: 14px;
+    -webkit-mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+  }
+
+  /* Spray-paint splatter blob; color comes from currentColor. */
+  .spray {
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 50%, currentColor 0 22%, transparent 48%),
+      radial-gradient(circle at 18% 30%, currentColor 0 4%, transparent 7%),
+      radial-gradient(circle at 82% 22%, currentColor 0 3%, transparent 6%),
+      radial-gradient(circle at 76% 78%, currentColor 0 5%, transparent 8%),
+      radial-gradient(circle at 28% 84%, currentColor 0 2.5%, transparent 5%),
+      radial-gradient(circle at 92% 55%, currentColor 0 2%, transparent 4%),
+      radial-gradient(circle at 8% 60%, currentColor 0 1.5%, transparent 3.5%);
+    filter: blur(0.6px);
+  }
+
+  /* Off-register "misprint" title. */
+  .text-misprint {
+    text-shadow:
+      3px 0 0 theme('colors.brand.magenta / 85%'),
+      -3px 0 0 theme('colors.brand.purple / 85%');
   }
 
   .pb-safe {

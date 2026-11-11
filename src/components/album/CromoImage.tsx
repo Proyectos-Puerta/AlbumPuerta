@@ -39,9 +39,9 @@ export function CromoImage({
         role={decorative ? undefined : 'img'}
         aria-label={decorative ? undefined : name}
         aria-hidden={decorative || undefined}
-        className={`bg-halftone flex items-center justify-center bg-brand-dark ${className}`}
+        className={`bg-halftone flex items-center justify-center bg-brand-black ${className}`}
       >
-        <span className="font-display text-6xl text-[color:var(--accent)] opacity-80">
+        <span className="font-display text-6xl font-extrabold text-[color:var(--accent)] opacity-80">
           {initials(name)}
         </span>
       </div>

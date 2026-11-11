@@ -44,6 +44,15 @@ export function stickerNumber(n: number): string {
   return `N° ${String(n).padStart(2, '0')}`
 }
 
+// Neon brand accents for unlocked cromos (see .accent-* in index.css).
+const NEON_ACCENTS = ['accent-magenta', 'accent-orange', 'accent-yellow'] as const
+
+/** Class that sets --accent to a brand neon, cycling by 1-based sticker number. */
+export function neonAccentClass(n: number): string {
+  const index = (((n - 1) % NEON_ACCENTS.length) + NEON_ACCENTS.length) % NEON_ACCENTS.length
+  return NEON_ACCENTS[index]
+}
+
 /** Sets --accent from the stand's color; invalid data keeps the theme default. */
 export function accentStyle(stand: Stand): CSSProperties | undefined {
   const color = validHexColor(stand.themeColor)

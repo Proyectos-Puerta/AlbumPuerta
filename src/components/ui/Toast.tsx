@@ -16,15 +16,15 @@ interface ToastProps {
 }
 
 const variantStyles: Record<ToastVariant, string> = {
-  success: 'border-brand-cyan',
-  info: 'border-brand-yellow',
-  error: 'border-brand-magenta',
+  success: 'border-brand-yellow',
+  info: 'border-brand-purple',
+  error: 'border-brand-red',
 }
 
-const variantIcons: Record<ToastVariant, string> = {
-  success: '★',
-  info: 'i',
-  error: '!',
+const variantTags: Record<ToastVariant, { text: string; className: string }> = {
+  success: { text: '[OK]', className: 'text-brand-yellow' },
+  info: { text: '[i]', className: 'text-brand-purple' },
+  error: { text: '[!]', className: 'text-brand-red' },
 }
 
 export function Toast({
@@ -50,26 +50,26 @@ export function Toast({
       aria-atomic="true"
       className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 ${
         aboveFab
-          ? 'pb-[calc(max(1rem,env(safe-area-inset-bottom))+5rem)]'
+          ? 'pb-[calc(max(1rem,env(safe-area-inset-bottom))+5.5rem)]'
           : 'pb-[max(1rem,env(safe-area-inset-bottom))]'
       }`}
     >
       {message && (
         <div
           key={nonce}
-          className={`motion-safe:animate-fade-in pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border-l-4 bg-brand-surface px-4 py-3 shadow-lg shadow-black/50 ${variantStyles[variant]}`}
+          className={`motion-safe:animate-fade-in pointer-events-auto flex w-full max-w-sm items-center gap-3 border-2 border-l-8 bg-brand-surface px-4 py-3 font-mono shadow-hard ${variantStyles[variant]}`}
         >
-          <span aria-hidden="true" className="font-display text-xl">
-            {variantIcons[variant]}
+          <span aria-hidden="true" className={`text-sm font-bold ${variantTags[variant].className}`}>
+            {variantTags[variant].text}
           </span>
           <p className="flex-1 text-sm">{message}</p>
           <button
             type="button"
             onClick={onDismiss}
             aria-label="Cerrar notificación"
-            className="rounded px-2 text-lg leading-none text-white/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-cyan"
+            className="px-1 text-sm font-bold leading-none text-brand-white/70 hover:text-brand-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-yellow"
           >
-            ×
+            [X]
           </button>
         </div>
       )}

@@ -65,7 +65,7 @@ export default function AlbumView() {
 
   return (
     <>
-      <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 pb-36 pt-4">
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-8 px-4 pb-40 pt-4">
         <PwaBanner />
 
         <AlbumHeader
@@ -89,9 +89,9 @@ export default function AlbumView() {
           <button
             type="button"
             onClick={resetAlbum}
-            className="self-center text-xs text-white/40 underline"
+            className="self-center font-mono text-xs uppercase text-brand-white/40 underline"
           >
-            Reiniciar álbum (solo desarrollo)
+            &gt; rm -rf progreso (solo desarrollo)
           </button>
         )}
       </main>

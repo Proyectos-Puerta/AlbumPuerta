@@ -185,34 +185,34 @@ export function QrReader({ onDecode }: QrReaderProps) {
   }, [attempt, cameraAvailable])
 
   return (
-    <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-2xl bg-black [&_video]:h-full [&_video]:!w-full [&_video]:object-cover">
+    <div className="relative aspect-square w-full max-w-sm overflow-hidden bg-brand-black [&_video]:h-full [&_video]:!w-full [&_video]:object-cover">
       <div ref={containerRef} className="h-full w-full" />
 
       {status.kind === 'starting' && (
-        <p className="absolute inset-0 flex items-center justify-center text-sm text-white/70">
-          Activando cámara…
+        <p className="absolute inset-0 flex items-center justify-center font-mono text-sm uppercase tracking-widest text-brand-white/70">
+          &gt; Activando cámara…
         </p>
       )}
 
       {status.kind === 'error' && (
         <div
           role="alert"
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-brand-surface p-6 text-center"
+          className="bg-blueprint absolute inset-0 flex flex-col items-center justify-center gap-3 bg-brand-surface p-6 text-center font-mono"
         >
-          <p className="font-display text-2xl text-brand-magenta">
+          <p className="font-display text-2xl font-extrabold uppercase leading-tight text-brand-magenta">
             {errorCopy[status.error].title}
           </p>
-          <p className="text-sm text-white/80">{errorCopy[status.error].help}</p>
-          <p className="text-xs text-white/60">
+          <p className="text-sm text-brand-white/80">{errorCopy[status.error].help}</p>
+          <p className="text-xs text-brand-white/60">
             También podés escanear el QR del taller con la app de cámara de tu teléfono.
           </p>
           {status.error !== 'insecure' && status.error !== 'not-found' && (
             <button
               type="button"
               onClick={retry}
-              className="rounded-full bg-brand-cyan px-5 py-2 text-sm font-semibold text-brand-dark"
+              className="border-2 border-brand-black bg-brand-yellow px-5 py-2 text-sm font-bold uppercase text-brand-black shadow-hard-magenta active:translate-x-1 active:translate-y-1 active:shadow-none"
             >
-              Reintentar
+              [ Reintentar ]
             </button>
           )}
         </div>

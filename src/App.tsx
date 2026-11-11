@@ -17,7 +17,7 @@ function App() {
       return <ScanRedirect />
     case '/scanner':
       return (
-        <Suspense fallback={<p className="p-8 text-center text-white/70">Cargando escáner…</p>}>
+        <Suspense fallback={<p className="p-8 text-center font-mono text-sm uppercase tracking-widest text-brand-white/70">&gt; Cargando escáner…</p>}>
           <ScannerView />
         </Suspense>
       )

@@ -25,15 +25,15 @@ export function PwaBanner() {
   return (
     <aside
       aria-label="Instalar la app"
-      className="motion-safe:animate-fade-in flex items-start gap-3 rounded-xl border border-brand-violet/60 bg-brand-surface/90 px-3 py-2.5 text-sm"
+      className="motion-safe:animate-fade-in flex items-start gap-3 border-2 border-dashed border-brand-purple bg-brand-surface/90 px-3 py-2.5 font-mono text-sm"
     >
       <div className="flex-1">
-        <p className="font-semibold">
-          ¡Instalá la app para jugar sin <span className="whitespace-nowrap">conexión! 📲</span>
+        <p className="font-bold">
+          <span className="text-brand-purple">&gt;</span> ¡Instalá la app para jugar sin <span className="whitespace-nowrap">conexión! 📲</span>
         </p>
         {showIosTip && (
-          <p className="mt-1 text-xs text-white/70">
-            Tocá <ShareIcon className="inline h-4 w-4 align-text-bottom text-brand-cyan" />{' '}
+          <p className="mt-1 text-xs text-brand-white/70">
+            Tocá <ShareIcon className="inline h-4 w-4 align-text-bottom text-brand-yellow" />{' '}
             <span className="sr-only">Compartir</span> y luego “Agregar a inicio”.
           </p>
         )}
@@ -42,7 +42,7 @@ export function PwaBanner() {
         <button
           type="button"
           onClick={() => void promptInstall()}
-          className="shrink-0 rounded-full bg-brand-cyan px-3 py-1 text-xs font-bold uppercase text-brand-dark transition-transform active:scale-95"
+          className="shrink-0 border-2 border-brand-black bg-brand-yellow px-3 py-1 text-xs font-bold uppercase text-brand-black shadow-hard-purple transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
         >
           Instalar
         </button>
@@ -51,7 +51,7 @@ export function PwaBanner() {
         type="button"
         onClick={close}
         aria-label="Cerrar aviso de instalación"
-        className="shrink-0 rounded-full p-1 text-white/60 transition-colors hover:text-white"
+        className="shrink-0 p-1 text-brand-white/60 transition-colors hover:text-brand-white"
       >
         <CloseIcon className="h-4 w-4" />
       </button>

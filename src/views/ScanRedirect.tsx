@@ -40,7 +40,12 @@ export default function ScanRedirect() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center">
-      <p className="text-white/70">Abriendo tu álbum…</p>
+      <p className="font-mono text-sm uppercase tracking-widest text-brand-white/70">
+        &gt; Abriendo tu álbum…
+        <span aria-hidden="true" className="ml-0.5 text-brand-yellow motion-safe:animate-blink">
+          █
+        </span>
+      </p>
     </main>
   )
 }

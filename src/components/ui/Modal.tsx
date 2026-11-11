@@ -62,8 +62,8 @@ export function Modal({
 
   const layout =
     variant === 'sheet'
-      ? 'mb-0 mt-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl motion-safe:animate-sheet-up'
-      : 'm-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-sm rounded-3xl motion-safe:animate-fade-in'
+      ? 'mb-0 mt-auto max-h-[92dvh] w-full max-w-md motion-safe:animate-sheet-up'
+      : 'm-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-sm motion-safe:animate-fade-in'
 
   return (
     <dialog
@@ -74,8 +74,8 @@ export function Modal({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className={`overflow-y-auto overscroll-contain p-0 text-white backdrop:bg-black/75 backdrop:backdrop-blur-sm ${
-        surface ? 'bg-brand-surface' : 'bg-transparent'
+      className={`overflow-y-auto overscroll-contain p-0 font-mono text-brand-white backdrop:bg-brand-black/85 backdrop:backdrop-blur-sm ${
+        surface ? 'bg-blueprint bg-brand-surface' : 'bg-transparent'
       } ${layout} ${className}`}
     >
       {open && children}

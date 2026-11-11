@@ -27,21 +27,34 @@ export default function ScannerView() {
 
   return (
     <main className="pb-safe mx-auto flex min-h-dvh max-w-md flex-col items-center gap-6 px-4 pt-8">
-      <header className="text-center">
-        <h1 className="text-misprint font-display text-5xl tracking-wide">ESCANEÁ UN CROMO</h1>
-        <p className="mt-1 text-sm text-white/70">Apuntá la cámara al código QR del taller.</p>
+      <header className="w-full">
+        <p className="border-b border-dashed border-brand-white/25 pb-2 font-mono text-[0.7rem] uppercase tracking-widest text-brand-yellow">
+          &gt; SCANNER.EXE
+          <span aria-hidden="true" className="ml-0.5 motion-safe:animate-blink">
+            _
+          </span>
+        </p>
+        <h1 className="text-misprint mt-5 font-display text-4xl font-extrabold uppercase leading-none tracking-tight">
+          Escaneá un cromo
+        </h1>
+        <p className="mt-2 font-mono text-sm text-brand-white/70">
+          Apuntá la cámara al código QR del taller.
+        </p>
       </header>
 
-      <div className="w-full max-w-sm rounded-[1.25rem] border-4 border-dashed border-brand-cyan/60 p-1">
-        <QrReader onDecode={handleDecode} />
+      {/* Viewfinder with hazard-tape frame. */}
+      <div className="bg-hazard w-full max-w-sm p-2 shadow-hard-purple">
+        <div className="border-2 border-brand-black">
+          <QrReader onDecode={handleDecode} />
+        </div>
       </div>
 
       <Link
         to="/"
         replace
-        className="mt-auto w-full rounded-2xl border-2 border-white/20 py-3 text-center font-display text-2xl tracking-wider transition-colors hover:border-brand-magenta active:scale-[0.98]"
+        className="mt-auto w-full border-2 border-brand-white py-3 text-center font-mono text-base font-bold uppercase tracking-widest transition-colors hover:border-brand-magenta hover:text-brand-magenta active:scale-[0.98]"
       >
-        Cancelar / Volver al Álbum
+        &lt; Cancelar / Volver al álbum
       </Link>
     </main>
   )
