@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import { TrophyIcon } from '../ui/icons'
 import { Modal } from '../ui/Modal'
 
@@ -50,7 +51,7 @@ function LiveClock() {
       ref={ref}
       role="timer"
       aria-label="Hora actual"
-      className="font-mono text-4xl font-bold tabular-nums tracking-wider text-brand-yellow"
+      className="font-mono text-[clamp(1.5rem,8vw,2.25rem)] font-bold tabular-nums tracking-wide text-brand-yellow"
     />
   )
 }
@@ -70,6 +71,8 @@ function RewardCredential({ userId, onClose }: { userId: string; onClose: () => 
   function resetTilt() {
     if (tiltRef.current) tiltRef.current.style.transform = ''
   }
+
+  const [showQr, setShowQr] = useState(false)
 
   const [today] = useState(() =>
     new Date().toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' }),
@@ -134,10 +137,37 @@ function RewardCredential({ userId, onClose }: { userId: string; onClose: () => 
                 Inspector #{userId.slice(0, 8)}
               </p>
 
-              <p className="mt-4 text-sm font-bold leading-snug text-brand-yellow">
-                Mostrá esta pantalla interactiva en el puesto de Informes para canjear tu premio
-                físico
-              </p>
+              {showQr ? (
+                <div className="mt-4">
+                  {/* White quiet zone so any phone camera can read it on the dark card. */}
+                  <div className="mx-auto w-fit border-4 border-brand-yellow bg-brand-white p-3">
+                    <QRCodeSVG
+                      value={userId}
+                      size={176}
+                      level="M"
+                      role="img"
+                      aria-label="Código QR de canje"
+                    />
+                  </div>
+                  <p className="mt-3 text-sm font-bold leading-snug text-brand-yellow">
+                    Mostrale este QR al staff en el puesto de Informes.
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-4 text-sm font-bold leading-snug text-brand-yellow">
+                  Mostrá esta pantalla interactiva en el puesto de Informes para canjear tu premio
+                  físico
+                </p>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setShowQr((v) => !v)}
+                aria-expanded={showQr}
+                className="mt-4 w-full border-2 border-brand-black bg-brand-yellow py-2.5 text-sm font-bold uppercase tracking-wider text-brand-black shadow-hard-magenta transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none"
+              >
+                {showQr ? '[ OCULTAR CÓDIGO ]' : '[ GENERAR CÓDIGO DE CANJE ]'}
+              </button>
             </div>
           </div>
         </div>

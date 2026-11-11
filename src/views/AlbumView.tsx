@@ -8,6 +8,7 @@ import { ScanFab } from '../components/ui/ScanFab'
 import { Toast } from '../components/ui/Toast'
 import type { ToastVariant } from '../components/ui/Toast'
 import { useAlbum } from '../hooks/useAlbum'
+import { useCompletionCelebration } from '../hooks/useCompletionCelebration'
 import { navigate, useLocation } from '../router'
 import type { Stand, UnlockResult } from '../types'
 import { isAlbumLocationState } from '../utils/token'
@@ -45,8 +46,11 @@ export default function AlbumView() {
     scanResult ? toastFromResult(scanResult) : null,
   )
   const [selected, setSelected] = useState<Stand | null>(null)
+  // True only when the scan we arrived with is the one that completed the album.
+  const [completedOnArrival] = useState(() => Boolean(justUnlocked && isCompleted))
   // Celebrate automatically only when this scan completed the album.
-  const [rewardOpen, setRewardOpen] = useState(() => Boolean(justUnlocked && isCompleted))
+  const [rewardOpen, setRewardOpen] = useState(completedOnArrival)
+  useCompletionCelebration(isCompleted, completedOnArrival)
 
   // Consume the scan result so a reload doesn't replay the toast/animation.
   useEffect(() => {

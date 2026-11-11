@@ -19,6 +19,12 @@ const metal = {
 }
 const tape = '#CFCFC8'
 
+// Staff validator verdicts: deliberately loud, unmistakable from across a desk.
+const signal = {
+  go: '#00C853',
+  stop: '#E00000',
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -28,6 +34,7 @@ export default {
         brand,
         metal,
         tape,
+        signal,
       },
       fontFamily: {
         // Big, bold, readable headings and slogans.

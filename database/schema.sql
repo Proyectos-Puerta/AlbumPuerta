@@ -1,4 +1,4 @@
--- Puerta 18 · Álbum Digital — telemetry schema (PostgreSQL 13+, e.g. Neon / Vercel Postgres)
+-- Puerta 18 · Álbum Digital — telemetry + prize redemption schema (PostgreSQL 13+, e.g. Neon / Vercel Postgres)
 --
 -- One row per first-time unlock of a stand by an anonymous visitor.
 -- user_id is the random UUID the app keeps in localStorage (no personal data).
@@ -13,6 +13,15 @@ CREATE TABLE IF NOT EXISTS scans (
 
 CREATE INDEX IF NOT EXISTS idx_scans_stand_id ON scans (stand_id);
 CREATE INDEX IF NOT EXISTS idx_scans_user_id  ON scans (user_id);
+
+-- One row per physical prize handed out at Informes. UNIQUE(user_id) is what
+-- stops a visitor from claiming twice: api/redeem.ts relies on it.
+CREATE TABLE IF NOT EXISTS redemptions (
+  id BIGSERIAL PRIMARY KEY,
+  user_id UUID NOT NULL UNIQUE,
+  redeemed_at TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_redemptions_user_id ON redemptions(user_id);
 
 -- ---------------------------------------------------------------------------
 -- Analytical queries
@@ -65,3 +74,10 @@ CREATE INDEX IF NOT EXISTS idx_scans_user_id  ON scans (user_id);
 -- ) AS firsts
 -- GROUP BY stand_id
 -- ORDER BY first_unlocks DESC;
+
+-- 6) Prizes handed out, per hour (Buenos Aires time).
+-- SELECT date_trunc('hour', redeemed_at AT TIME ZONE 'America/Argentina/Buenos_Aires') AS hour,
+--        COUNT(*) AS prizes
+-- FROM redemptions
+-- GROUP BY 1
+-- ORDER BY 1;

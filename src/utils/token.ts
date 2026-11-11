@@ -55,3 +55,14 @@ export function isAlbumLocationState(value: unknown): value is AlbumLocationStat
     typeof result.message === 'string'
   )
 }
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+/**
+ * Reads a visitor's redemption QR, which holds just their userId (a UUID).
+ * Returns null for anything else, e.g. a stand QR scanned by mistake.
+ */
+export function extractPassportId(text: string): string | null {
+  const candidate = text.trim().toLowerCase()
+  return UUID_PATTERN.test(candidate) ? candidate : null
+}
