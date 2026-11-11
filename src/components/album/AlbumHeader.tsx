@@ -41,7 +41,7 @@ export function AlbumHeader({
         </span>
       </div>
 
-      {/* PUERTA 18 logo: pure CSS, staggered brutalist type, misprinted plates. */}
+      {/* Brand logo over spray splatters */}
       <div className="relative py-2">
         <span
           aria-hidden="true"
@@ -51,19 +51,16 @@ export function AlbumHeader({
           aria-hidden="true"
           className="spray absolute bottom-2 left-1/4 h-24 w-24 text-brand-purple/40"
         />
-        <h1
-          aria-label="Puerta 18"
-          className="logo-misprint relative select-none font-display font-extrabold uppercase leading-none text-brand-white"
-        >
-          <span aria-hidden="true" className="block -rotate-2 text-[clamp(2.6rem,14vw,4rem)] tracking-tight">
-            PUERTA
-          </span>
-          <span
-            aria-hidden="true"
-            className="ml-[18%] mt-1 block text-[clamp(7.5rem,42vw,11.5rem)] leading-[0.78] tracking-[-0.06em]"
-          >
-            18
-          </span>
+        {/* Official logo, extracted from the brand manual (white, transparent PNG). */}
+        <h1 className="relative">
+          <img
+            src="/images/logo-puerta18.png"
+            alt="Logo Puerta 18"
+            width={364}
+            height={204}
+            decoding="async"
+            className="mx-auto my-4 w-full max-w-[220px] object-contain drop-shadow-[0_0_15px_theme(colors.brand.magenta/40%)]"
+          />
         </h1>
       </div>
 

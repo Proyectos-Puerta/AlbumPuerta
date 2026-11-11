@@ -228,13 +228,6 @@
     filter: blur(0.6px);
   }
 
-  /* PUERTA 18 logo: hard cyan/magenta plates printed out of register. */
-  .logo-misprint {
-    text-shadow:
-      -0.045em 0.02em 0 theme('colors.brand.cyan'),
-      0.045em -0.02em 0 theme('colors.brand.magenta');
-  }
-
   /* Off-register "misprint" title. */
   .text-misprint {
     text-shadow:
