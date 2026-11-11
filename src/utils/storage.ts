@@ -89,6 +89,12 @@ export function saveUnlockedStand(standId: string): void {
   announceUnlockedChange(writeItem(UNLOCKED_STANDS_KEY, JSON.stringify([...unlocked, standId])))
 }
 
+/** Merges several IDs into storage with a single write (debug helpers). */
+export function saveUnlockedStands(standIds: string[]): void {
+  const merged = [...new Set([...getUnlockedStands(), ...standIds])]
+  announceUnlockedChange(writeItem(UNLOCKED_STANDS_KEY, JSON.stringify(merged)))
+}
+
 export function resetProgress(): void {
   announceUnlockedChange(removeItem(UNLOCKED_STANDS_KEY))
 }

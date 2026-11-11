@@ -30,7 +30,8 @@ function toastFromResult(result: UnlockResult): ToastState {
 }
 
 export default function AlbumView() {
-  const { stands, unlockedIds, progress, isCompleted, userId, resetAlbum } = useAlbum()
+  const { stands, unlockedIds, progress, isCompleted, userId, resetAlbum, debugUnlockAll } =
+    useAlbum()
   const location = useLocation()
 
   // The scan result handed over by /scan or /scanner, read once on arrival.
@@ -86,13 +87,27 @@ export default function AlbumView() {
         />
 
         {import.meta.env.DEV && (
-          <button
-            type="button"
-            onClick={resetAlbum}
-            className="self-center font-mono text-xs uppercase text-brand-white/40 underline"
+          <div
+            role="group"
+            aria-label="Herramientas de desarrollo"
+            className="flex items-center justify-center gap-2 font-mono text-[0.65rem] uppercase text-zinc-500"
           >
-            &gt; rm -rf progreso (solo desarrollo)
-          </button>
+            <span>dev:</span>
+            <button
+              type="button"
+              onClick={resetAlbum}
+              className="border border-dashed border-zinc-600 bg-transparent px-2 py-1 hover:text-zinc-300"
+            >
+              [ RESET 0% ]
+            </button>
+            <button
+              type="button"
+              onClick={debugUnlockAll}
+              className="border border-dashed border-zinc-600 bg-transparent px-2 py-1 hover:text-zinc-300"
+            >
+              [ UNLOCK 100% ]
+            </button>
+          </div>
         )}
       </main>
 

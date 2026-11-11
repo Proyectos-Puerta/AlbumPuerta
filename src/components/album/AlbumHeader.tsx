@@ -41,30 +41,28 @@ export function AlbumHeader({
         </span>
       </div>
 
-      {/* Slogan */}
-      <div className="relative">
+      {/* PUERTA 18 logo: pure CSS, staggered brutalist type, misprinted plates. */}
+      <div className="relative py-2">
         <span
           aria-hidden="true"
-          className="spray absolute -right-6 -top-4 h-36 w-36 text-brand-magenta/35"
+          className="spray absolute -right-4 top-0 h-36 w-36 text-brand-magenta/30"
         />
         <span
           aria-hidden="true"
-          className="spray absolute -bottom-6 left-1/3 h-24 w-24 text-brand-purple/40"
+          className="spray absolute bottom-2 left-1/4 h-24 w-24 text-brand-purple/40"
         />
-        <h1 className="relative font-display text-[clamp(2.4rem,12.5vw,3.6rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-brand-white">
-          <span className="sr-only">Puerta 18, álbum de la Muestra 2026: </span>
-          <span className="relative block w-fit">
-            PROBAR.
-            <span
-              aria-hidden="true"
-              className="absolute -right-7 -top-3 rotate-12 text-[1.15em] leading-none text-brand-yellow"
-            >
-              *
-            </span>
+        <h1
+          aria-label="Puerta 18"
+          className="logo-misprint relative select-none font-display font-extrabold uppercase leading-none text-brand-white"
+        >
+          <span aria-hidden="true" className="block -rotate-2 text-[clamp(2.6rem,14vw,4rem)] tracking-tight">
+            PUERTA
           </span>
-          <span className="block">FALLAR.</span>
-          <span className="mt-1 block leading-[1.12]">
-            <span className="underline-rough">VOLVER A INTENTAR.</span>
+          <span
+            aria-hidden="true"
+            className="ml-[18%] mt-1 block text-[clamp(7.5rem,42vw,11.5rem)] leading-[0.78] tracking-[-0.06em]"
+          >
+            18
           </span>
         </h1>
       </div>

@@ -3,6 +3,8 @@ const brand = {
   purple: '#9207EA',
   yellow: '#EEC324',
   magenta: '#EE0787',
+  /** Misprint channel for the logo's out-of-register shadow. */
+  cyan: '#14E5FF',
   orange: '#FE7C00',
   red: '#BC0103',
   white: '#FFFFFF',

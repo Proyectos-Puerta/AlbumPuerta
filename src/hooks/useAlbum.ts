@@ -8,6 +8,7 @@ import {
   getUserId,
   resetProgress,
   saveUnlockedStand,
+  saveUnlockedStands,
 } from '../utils/storage'
 import { INVALID_TOKEN_RESULT } from '../utils/token'
 
@@ -73,6 +74,13 @@ export function useAlbum() {
     setUnlockedIds([])
   }, [])
 
+  /** Testing helper: unlocks every stand in the dictionary at once. */
+  const debugUnlockAll = useCallback(() => {
+    const allIds = stands.map((stand) => stand.id)
+    saveUnlockedStands(allIds)
+    setUnlockedIds((prev) => [...new Set([...prev, ...allIds])])
+  }, [])
+
   return {
     stands,
     unlockedIds,
@@ -81,5 +89,6 @@ export function useAlbum() {
     userId,
     unlockByToken,
     resetAlbum,
+    debugUnlockAll,
   }
 }
