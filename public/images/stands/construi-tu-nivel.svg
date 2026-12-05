@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#222222" />
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="#000000" />
+  <rect width="600" height="800" fill="url(#halftone)" />
+  <!-- Original 320x220 artwork, scaled to fill the card width and centered vertically -->
+<svg x="20" y="240" width="560" height="385" viewBox="0 0 320 220">
+  <defs>
+    <!-- Resplandor neón violeta -->
+    <filter id="purple-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="2.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Resplandor neón cian para el visor -->
+    <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Plataforma inferior izquierda (de origen) -->
+  <rect x="20" y="152" width="95" height="32" rx="6" fill="#9400FF" filter="url(#purple-glow)" />
+
+  <!-- Plataforma superior derecha (de destino) -->
+  <rect x="205" y="96" width="95" height="32" rx="6" fill="#9400FF" filter="url(#purple-glow)" />
+
+  <!-- Personaje escalado (cuadrícula de 6px) centrado en el salto -->
+  <g transform="translate(115, 46)">
+    <g filter="url(#purple-glow)" fill="#9400FF">
+      <!-- Casco / Cabeza -->
+      <rect x="30" y="12" width="30" height="6" />
+      <rect x="24" y="18" width="42" height="24" />
+      
+      <!-- Cuello y Torso -->
+      <rect x="30" y="42" width="30" height="30" />
+
+      <!-- Brazo izquierdo (atrás) -->
+      <rect x="24" y="48" width="6" height="6" />
+      <rect x="18" y="54" width="6" height="6" />
+      <rect x="12" y="60" width="12" height="12" />
+
+      <!-- Brazo derecho (adelante levantado) -->
+      <rect x="60" y="54" width="18" height="6" />
+      <rect x="72" y="36" width="6" height="18" />
+
+      <!-- Pierna izquierda (atrás) -->
+      <rect x="24" y="72" width="12" height="6" />
+      <rect x="12" y="78" width="24" height="6" />
+      <rect x="12" y="84" width="6" height="6" />
+
+      <!-- Pierna derecha (adelante) -->
+      <rect x="48" y="72" width="12" height="6" />
+      <rect x="54" y="78" width="24" height="6" />
+      <rect x="72" y="66" width="6" height="12" />
+    </g>
+
+    <!-- Visor cian -->
+    <g filter="url(#cyan-glow)" fill="#00F0FF">
+      <rect x="36" y="24" width="30" height="12" rx="2" />
+    </g>
+  </g>
+</svg></svg>

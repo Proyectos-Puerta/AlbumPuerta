@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#222222" />
+    </pattern>
+    <filter id="neonRed" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur" />
+      <feGaussianBlur stdDeviation="15" result="coloredBlur2" />
+      <feMerge>
+        <feMergeNode in="coloredBlur2" />
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="#000000" />
+  <rect width="600" height="800" fill="url(#halftone)" />
+  
+  <g filter="url(#neonRed)">
+    <!-- Base y Brazo (Rojo) -->
+    <path d="M 300 700 L 300 500 L 150 350 L 250 200" fill="none" stroke="#BC0103" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" />
+    
+    <!-- Articulaciones (Amarillo) -->
+    <circle cx="300" cy="500" r="30" fill="#000000" stroke="#EEC324" stroke-width="10" />
+    <circle cx="150" cy="350" r="25" fill="#000000" stroke="#EEC324" stroke-width="10" />
+    <circle cx="250" cy="200" r="20" fill="#000000" stroke="#EEC324" stroke-width="10" />
+    
+    <!-- Pinza/Mano -->
+    <path d="M 250 200 L 300 120" fill="none" stroke="#BC0103" stroke-width="15" stroke-linecap="round" />
+    <path d="M 250 200 L 180 100" fill="none" stroke="#BC0103" stroke-width="15" stroke-linecap="round" />
+  </g>
+</svg>

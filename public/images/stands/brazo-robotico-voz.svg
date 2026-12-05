@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#222222" />
+    </pattern>
+    <filter id="neonRed" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge><feMergeNode in="blur2" /><feMergeNode in="blur1" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="#000000" />
+  <rect width="600" height="800" fill="url(#halftone)" />
+  
+  <g transform="translate(300, 420)" filter="url(#neonRed)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Brazo principal central (viene de abajo) -->
+    <line x1="0" y1="300" x2="0" y2="80" stroke="#BC0103" stroke-width="24" />
+    
+    <!-- Articulación central grande -->
+    <circle cx="0" cy="80" r="35" fill="#000000" stroke="#EEC324" stroke-width="12" />
+    
+    <!-- Eje horizontal de la pinza -->
+    <line x1="-100" y1="10" x2="100" y2="10" stroke="#EEC324" stroke-width="14" />
+    <line x1="0" y1="80" x2="0" y2="10" stroke="#BC0103" stroke-width="14" />
+
+    <!-- Dedo Izquierdo -->
+    <path d="M -100 10 L -140 -40 L -140 -120 L -80 -180" stroke="#BC0103" stroke-width="18" />
+    <!-- Articulación dedo izq -->
+    <circle cx="-140" cy="-40" r="16" fill="#000000" stroke="#EEC324" stroke-width="10" />
+    <!-- Punta de agarre -->
+    <line x1="-80" y1="-180" x2="-30" y2="-150" stroke="#BC0103" stroke-width="14" />
+
+    <!-- Dedo Derecho -->
+    <path d="M 100 10 L 140 -40 L 140 -120 L 80 -180" stroke="#BC0103" stroke-width="18" />
+    <!-- Articulación dedo der -->
+    <circle cx="140" cy="-40" r="16" fill="#000000" stroke="#EEC324" stroke-width="10" />
+    <!-- Punta de agarre -->
+    <line x1="80" y1="-180" x2="30" y2="-150" stroke="#BC0103" stroke-width="14" />
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#222222" />
+    </pattern>
+    <filter id="neonCyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="c1" /><feGaussianBlur stdDeviation="12" result="c2" />
+      <feMerge><feMergeNode in="c2" /><feMergeNode in="c1" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="neonMagenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="m1" /><feGaussianBlur stdDeviation="12" result="m2" />
+      <feMerge><feMergeNode in="m2" /><feMergeNode in="m1" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="#000000" />
+  <rect width="600" height="800" fill="url(#halftone)" />
+  
+  <!-- Burbuja exterior grande (Magenta) con íconos orbitando -->
+  <circle cx="300" cy="400" r="220" fill="none" stroke="#EE0787" stroke-width="4" stroke-dasharray="12 12" filter="url(#neonMagenta)" opacity="0.6" />
+  
+  <!-- Íconos flotantes en la órbita exterior -->
+  <g fill="none" stroke="#EE0787" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonMagenta)">
+    <!-- Ícono 1: Código </> (Arriba-Izquierda) -->
+    <path d="M 160 230 L 130 250 L 160 270 M 180 230 L 210 250 L 180 270" />
+    
+    <!-- Ícono 2: Nodo/Red (Arriba-Derecha) -->
+    <circle cx="430" cy="230" r="12" fill="#EE0787" />
+    <circle cx="480" cy="270" r="8" />
+    <line x1="438" y1="238" x2="472" y2="264" stroke-width="4" />
+    
+    <!-- Ícono 3: Estrella/Dato (Abajo-Izquierda) -->
+    <polygon points="170,540 185,570 215,575 190,595 198,625 170,610 142,625 150,595 125,575 155,570" fill="#EE0787" opacity="0.4" />
+    
+    <!-- Ícono 4: Engranaje/Sistema (Abajo-Derecha) -->
+    <circle cx="430" cy="570" r="18" />
+    <path d="M 430 545 L 430 595 M 405 570 L 455 570" stroke-width="4" />
+  </g>
+
+  <!-- Burbuja interior principal (Cian) -->
+  <circle cx="300" cy="400" r="120" fill="#000000" stroke="#14E5FF" stroke-width="10" filter="url(#neonCyan)" />
+  <path d="M 230 330 A 70 70 0 0 1 370 330" stroke="#14E5FF" stroke-width="6" fill="none" opacity="0.8" /> <!-- Brillo de burbuja -->
+
+  <!-- Visor VR en perspectiva (dentro de la burbuja interior) -->
+  <g transform="translate(300, 390)" fill="none" stroke="#14E5FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonCyan)">
+    <!-- Correa del visor en perspectiva -->
+    <path d="M -110 0 C -60 -40, 60 -40, 110 0" stroke-width="6" />
+    <!-- Cuerpo del casco VR -->
+    <rect x="-80" y="-30" width="160" height="90" rx="25" fill="#000000" stroke-width="8" />
+    <!-- Lentes / Visores internos -->
+    <circle cx="-35" cy="15" r="22" stroke-width="6" />
+    <circle cx="35" cy="15" r="22" stroke-width="6" />
+    <!-- Línea de interfaz o escaneo central -->
+    <line x1="-15" y1="15" x2="15" y2="15" stroke="#14E5FF" stroke-width="4" />
+  </g>
+</svg>

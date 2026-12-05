@@ -1,56 +1,123 @@
 [
   {
     "id": "stand-001",
-    "hashToken": "a8f9C2",
-    "name": "Neon Synth Garden",
-    "zone": "Zona A",
-    "creators": [
-      "Valentina Ruiz",
-      "Tomás Herrera"
-    ],
-    "technologies": [
-      "Arduino",
-      "Web Audio API",
-      "Capacitive Sensors"
-    ],
-    "plotTwist": "Las plantas son el instrumento: tocar una hoja cambia la nota, y la humedad del lugar convirtió la calibración en un ritual diario.",
-    "imageUrl": "/images/stands/neon-synth-garden.svg",
-    "themeColor": "#00E5FF"
+    "hashToken": "VmoSHx",
+    "name": "Fútbol en Señas",
+    "zone": "Patio",
+    "creators": ["Taller de Animación 3D"],
+    "technologies": ["Animación 3D", "Captura de movimiento", "Blender", "Python", "Lengua de Señas (LSA)"],
+    "plotTwist": "Inventamos cómo capturar movimiento para crear la primera animación en LSA que acerque el deporte y las producciones audiovisuales a las infancias sordas.",
+    "imageUrl": "/images/stands/futbol-en-senas.svg",
+    "themeColor": "#FE7C00"
   },
   {
     "id": "stand-002",
-    "hashToken": "Xk72pQ",
-    "name": "Pixel Muralist",
-    "zone": "Zona B",
-    "creators": [
-      "Camila Ortega",
-      "Joaquín Méndez",
-      "Lucía Ferreyra"
-    ],
-    "technologies": [
-      "React",
-      "WebSockets",
-      "Canvas API"
-    ],
-    "plotTwist": "Cientos de celulares pintan el mismo mural en vivo; resolvieron los conflictos de píxeles guardando la última escritura por celda con su marca de tiempo.",
-    "imageUrl": "/images/stands/pixel-muralist.svg",
-    "themeColor": "#E6007E"
+    "hashToken": "Hajnkq",
+    "name": "Programando Arduino sin saber programar",
+    "zone": "Hall principal",
+    "creators": ["Equipo de robótica"],
+    "technologies": ["Arduino", "C++", "Python", "Servos", "Grok", "Qwen", "Gemini", "ChatGPT", "Electrónica", "Impresión 3D"],
+    "plotTwist": "Mejor que codear es programar, mejor que programar es promptear.",
+    "imageUrl": "/images/stands/arduino-sin-programar.svg",
+    "themeColor": "#EEC324"
   },
   {
     "id": "stand-003",
-    "hashToken": "Zr4mT9",
-    "name": "Echo Drone",
-    "zone": "Zona C",
+    "hashToken": "GgRNBz",
+    "name": "Brazo robótico activado por voz",
+    "zone": "Hall principal",
+    "creators": ["Equipo de robótica"],
+    "technologies": ["Arduino", "C++", "Python", "Servos", "Grok", "Qwen", "Gemini", "ChatGPT", "Electrónica", "Impresión 3D"],
+    "plotTwist": "Como se rompía al ser comandado manualmente, decidimos usar comandos por voz y que el brazo se mueva sin mayor intervención humana.",
+    "imageUrl": "/images/stands/brazo-robotico-voz.svg",
+    "themeColor": "#BC0103"
+  },
+  {
+    "id": "stand-004",
+    "hashToken": "RJC5bZ",
+    "name": "Pong Fulbito",
+    "zone": "Zaramella - sala del fondo",
+    "creators": ["Taller de videojuegos"],
+    "technologies": ["Unity", "Python", "Visual Studio"],
+    "plotTwist": "Reinventamos el clásico Pong como un fulbito interactivo donde los jugadores son parte del videojuego.",
+    "imageUrl": "/images/stands/pong-fulbito.svg",
+    "themeColor": "#EEC324"
+  },
+  {
+    "id": "stand-005",
+    "hashToken": "SwYiSK",
+    "name": "Construí tu propio nivel",
+    "zone": "Oficina de Fede",
+    "creators": ["Taller de videojuegos"],
+    "technologies": ["GDevelop", "ChatGPT", "Pixel art", "Illustrator"],
+    "plotTwist": "Buscamos romper con el videojuego tradicional de computadora, integrando objetos físicos que hacen que el personaje interactúe con el espacio real.",
+    "imageUrl": "/images/stands/construi-tu-nivel.svg",
+    "themeColor": "#9207EA"
+  },
+  {
+    "id": "stand-006",
+    "hashToken": "SKngqW",
+    "name": "El Algoritmo, ¿quién decide lo que ves?",
+    "zone": "Clubhouse",
+    "creators": ["Taller de modelado 3D y realidad virtual"],
+    "technologies": ["Unity", "Arduino", "Electrónica", "Tinkercad", "Blender", "ChatGPT Codex", "Aura", "Antigravity", "Meta Kit"],
+    "plotTwist": "Exprimiendo al límite las posibilidades de la realidad mixta, logramos resultados muy divertidos para quedarse dentro o fuera de “tu burbuja”.",
+    "imageUrl": "/images/stands/el-algoritmo.svg",
+    "themeColor": "#EE0787"
+  },
+  {
+    "id": "stand-007",
+    "hashToken": "yDM5xZ",
+    "name": "Exploración submarina",
+    "zone": "Clubhouse",
+    "creators": ["Taller de modelado 3D y realidad virtual"],
+    "technologies": ["Arduino", "Unity", "Tinkercad", "Blender"],
+    "plotTwist": "Nos falta fuerza en los motores del brazo robótico, así que es probable que lo veas levantando objetos muy livianos.",
+    "imageUrl": "/images/stands/exploracion-submarina.svg",
+    "themeColor": "#EE0787"
+  },
+  {
+    "id": "stand-008",
+    "hashToken": "RUsrPc",
+    "name": "Fingol: fulbito de dedos",
+    "zone": "Patio",
+    "creators": ["Taller de inteligencia artificial"],
+    "technologies": ["Antigravity"],
+    "plotTwist": "El juego sirvió de base para impulsar el reconocimiento de manos para el proyecto “Fútbol en Señas”.",
+    "imageUrl": "/images/stands/fingol.svg",
+    "themeColor": "#14E5FF"
+  },
+  {
+    "id": "stand-009",
+    "hashToken": "zBkxzR",
+    "name": "Dibunautas",
+    "zone": "Zaramella",
+    "creators": ["Ramón Ramirez", "Facundo Britez", "Francisco Martin", "Abril Flores Arena", "Karen Cayoja"],
+    "technologies": ["Unity", "Isadora"],
+    "plotTwist": "Creamos una propuesta inmersiva. El desafío: las proyecciones.",
+    "imageUrl": "/images/stands/dibunautas.svg",
+    "themeColor": "#9207EA"
+  },
+  {
+    "id": "stand-010",
+    "hashToken": "QwDRv8",
+    "name": "Desbloqueá tu próximo trabajo",
+    "zone": "Clubhouse",
     "creators": [
-      "Martín Sosa"
+      "Ramón Ramirez",
+      "Facundo Britez",
+      "Francisco Martin",
+      "Abril Flores Arena",
+      "Karen Cayoja",
+      "Priscilla Rondal",
+      "Hernan Alcucero",
+      "Daniel Aldave",
+      "Anazoreidy Moreno",
+      "Agustina Zalazar"
     ],
-    "technologies": [
-      "Raspberry Pi",
-      "Python",
-      "OpenCV"
-    ],
-    "plotTwist": "Un dron que sigue al sonido en vez del GPS. Su primer prototipo persiguió al aire acondicionado de la sala durante diez minutos.",
-    "imageUrl": "/images/stands/echo-drone.svg",
-    "themeColor": "#FFEB3B"
+    "technologies": ["Realidad Virtual", "Unity", "Modelado 3D"],
+    "plotTwist": "Sabemos que crecer y pensarse trabajando puede generar miedo, así que creamos una forma amable de empezar a hablar de estos temas.",
+    "imageUrl": "/images/stands/desbloquea-tu-trabajo.svg",
+    "themeColor": "#14E5FF"
   }
 ]
