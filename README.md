@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# Álbum Digital — Puerta 18
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Digital sticker album (PWA) for the Puerta 18 end-of-year exhibition. Visitors scan the QR code on each project table, unlock its collectible card ("cromo"), read its story ("La Vuelta de Tuerca") and claim a final reward once the album is complete.
 
-Currently, two official plugins are available:
+**Live app:** https://album-puerta.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+No accounts, no logins: progress is stored only on the visitor's phone (`localStorage`), and the app works offline once loaded.
 
-## React Compiler
+## Routes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Path | What it does |
+|---|---|
+| `/` | The album |
+| `/scan?t=<token>` | Unlocks the stand with that token (this is the URL inside each QR code) |
+| `/scanner` | In-app QR camera scanner |
+| `/staff-validador` | Staff screen that validates a visitor's reward QR |
 
-## Expanding the Oxlint configuration
+## Running locally
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm build        # type-check + production build
+pnpm lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The telemetry and reward endpoints (`api/`) need a `DATABASE_URL`; see `.env.example`. The album itself works without it.
+
+## Test mode
+
+### Local dev mode (debug buttons)
+
+Running `pnpm dev` shows a **`dev:`** toolbar under the album grid with two buttons:
+
+- **`[ RESET 0% ]`**: clears all progress (`resetProgress()`).
+- **`[ UNLOCK 100% ]`**: unlocks every card at once, to test the completed album and the reward flow.
+
+These buttons only exist in dev mode; they are not included in the production build.
+
+To test on a phone on the same Wi-Fi network, run `pnpm dev --host` and open the "Network" URL Vite prints. The camera scanner needs HTTPS, so over plain `http://` on the LAN, unlock cards with `/scan?t=<token>` links instead (see below).
+
+### Testing on the live site
+
+The deployed app has no debug buttons. To test it:
+
+- **Unlock a card without its printed QR:** open `https://album-puerta.vercel.app/scan?t=<token>`, using a `hashToken` from [`src/data/stands.json`](src/data/stands.json).
+- **Start over:** clear the site's data in the browser (site settings → clear storage), or use a private/incognito window, which starts with an empty album.
+
+Note that scans on the live site send real telemetry, so test visits are counted in the metrics.
+
+## Project data
+
+- Stands: [`src/data/stands.json`](src/data/stands.json). Each stand has an `id`, a `hashToken` (the code in its QR), texts, `imageUrl` and `themeColor`.
+- Card artwork: `public/images/stands/`.
+- Printable QR codes: `node scripts/generate-qrs.js` writes one PNG per stand to `generated-qrs/`.
