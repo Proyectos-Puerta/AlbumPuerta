@@ -2,30 +2,34 @@ import fs from 'fs';
 import path from 'path';
 import QRCode from 'qrcode';
 
-// Reemplazá con tu URL real de Vercel
-const BASE_URL = 'https://albumpuerta.vercel.app/';
+// Production URL of the album. Each QR opens /scan?t=<hashToken>.
+const BASE_URL = 'https://album-puerta.vercel.app';
 
 const stands = JSON.parse(fs.readFileSync('./src/data/stands.json', 'utf8'));
-const outputDir = './generated-qrs';
+const outputDir = './docs/qr';
 
-if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir);
-}
+fs.mkdirSync(outputDir, { recursive: true });
 
 async function run() {
-    for (const stand of stands) {
-        const url = `${BASE_URL}/scan?t=${stand.hashToken}`;
-        const filePath = path.join(outputDir, `${stand.id}-${stand.hashToken}.png`);
+    for (const [index, stand] of stands.entries()) {
+        const url = new URL('/scan', BASE_URL);
+        url.searchParams.set('t', stand.hashToken);
 
-        await QRCode.toFile(filePath, url, {
-            width: 400,
+        // e.g. 01-futbol-en-senas.png: card number + the artwork's file name.
+        const slug = path.basename(stand.imageUrl, path.extname(stand.imageUrl));
+        const number = String(index + 1).padStart(2, '0');
+        const filePath = path.join(outputDir, `${number}-${slug}.png`);
+
+        await QRCode.toFile(filePath, url.href, {
+            width: 1024, // large enough to print without blurring
             margin: 2,
+            errorCorrectionLevel: 'M',
             color: {
                 dark: '#000000',
                 light: '#ffffff'
             }
         });
-        console.log(`✓ Generado QR para: ${stand.name} -> ${filePath}`);
+        console.log(`✓ ${stand.name} -> ${filePath} (${url.href})`);
     }
 }
 

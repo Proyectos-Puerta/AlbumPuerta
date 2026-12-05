@@ -52,4 +52,4 @@ Note that scans on the live site send real telemetry, so test visits are counted
 
 - Stands: [`src/data/stands.json`](src/data/stands.json). Each stand has an `id`, a `hashToken` (the code in its QR), texts, `imageUrl` and `themeColor`.
 - Card artwork: `public/images/stands/`.
-- Printable QR codes: `node scripts/generate-qrs.js` writes one PNG per stand to `generated-qrs/`.
+- Printable QR codes: `node scripts/generate-qrs.js` writes one PNG per stand to `docs/qr/` (e.g. `01-futbol-en-senas.png`, numbered like the cards). Re-run it whenever `stands.json` changes.
